@@ -54,8 +54,15 @@ svg{display:block}
 .h1{font:900 34px/1.1 var(--display);letter-spacing:-.5px;margin-top:26px}
 .skin{font-size:12px;font-weight:800;border-radius:10px;padding:7px 16px;letter-spacing:.04em}
 .ghost{display:inline-flex;align-items:center;gap:8px;background:var(--card);border-radius:12px;padding:9px 12px;font-size:12px;font-weight:500}
-.preview{position:relative;height:236px;margin:-6px -8px 0}
-.ped{position:absolute;left:50%;top:38px;width:242px;height:184px;transform:translateX(-50%);border-radius:50%;background:var(--ped)}
+.preview{position:relative;flex:1 1 236px;min-height:110px;max-height:300px;margin:-6px -8px 0}
+.ped{position:absolute;left:50%;top:16%;height:78%;aspect-ratio:242/184;transform:translateX(-50%);border-radius:50%;background:var(--ped)}
+@media (max-height:720px){
+  .bal{margin-top:14px}
+  .h1{font-size:30px;margin-top:16px}
+  #s-menu>.row.between{margin-top:14px!important}
+  #s-menu>.lbl{margin-top:16px!important}
+  .foot{margin-top:14px}
+}
 .nick{position:relative;margin:-4px auto 0;width:228px;height:42px;border-radius:14px;background:var(--card);display:flex;align-items:center}
 .nick input{width:100%;height:100%;background:none;border:0;outline:0;text-align:center;font-size:16px;font-weight:700;padding:0 38px}
 .nick svg{position:absolute;right:14px;top:12px;pointer-events:none;color:var(--muted)}
@@ -64,10 +71,8 @@ svg{display:block}
 .cdot.sel::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--text)}
 .stake-row{display:grid;grid-template-columns:auto 1fr 60px;gap:10px;height:60px;margin-top:10px}
 .stake{position:relative;background:var(--card);border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:88px;padding:0 12px;font-size:16px;font-weight:700;white-space:nowrap}
-.stake select{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;color-scheme:dark;background:#1C1B23;color:#fff}
-[data-theme=light] .stake select{color-scheme:light;background:#fff;color:#16151C}
-.stake select option{background:#1C1B23;color:#fff}
-[data-theme=light] .stake select option{background:#fff;color:#16151C}
+.stake input{width:64px;min-width:0;background:none;border:0;outline:0;font-size:16px;font-weight:700;-webkit-user-select:text;user-select:text}
+.stake:focus-within{box-shadow:inset 0 0 0 2px var(--accent)}
 .play{background:var(--accent);color:#fff;border-radius:18px;font:900 20px/1 var(--display);letter-spacing:.02em;box-shadow:0 10px 28px -10px rgba(255,59,98,.7);transition:transform .1s}
 .play:active,.sq-btn:active,.x2:active{transform:scale(.96)}
 .x2{border-radius:50%;background:var(--card);font:900 18px/1 var(--display)}
@@ -195,7 +200,7 @@ svg{display:block}
     </div>
     <div class="lbl" style="margin-top:26px">Ставка</div>
     <div class="stake-row">
-      <div class="stake"><span id="stake-v">100</span><span class="muted">⌄</span><select id="stake-sel" aria-label="Ставка"></select></div>
+      <label class="stake"><input id="stake-in" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="0" aria-label="Ставка"><span class="muted">₽</span></label>
       <button class="play" id="play">ИГРАТЬ</button>
       <button class="x2" id="x2" aria-label="Удвоить ставку">X2</button>
     </div>
@@ -275,9 +280,9 @@ svg{display:block}
 <div class="ov" id="ov-howto"><div class="box sheet">
   <h3>Как играть</h3>
   <ol>
-    <li>Выбери ставку и жми <b>«Играть»</b>. Ставка списывается с баланса.</li>
+    <li>Выбери ставку и жми <b>«Играть»</b>. Сразу списывается 10% ставки, остальное замораживается до конца раунда.</li>
     <li>Веди червяка джойстиком (на компьютере — мышью или стрелками). <b>⚡</b> — ускорение, оно тратит длину и немного результата.</li>
-    <li>Каждый шарик даёт <b>+0.01x</b>, крупный — <b>+0.03x</b>. Квадраты <b style="color:var(--lilac)">X2</b> и <b style="color:var(--gold)">X3</b> на 10 секунд умножают сбор.</li>
+    <li>Множитель стартует с <b>×0.90</b> и растёт с каждым шариком: чтобы выйти в плюс, набери больше <b>×1.00</b>. Чем длиннее червяк, тем медленнее растёт множитель. Квадраты <b style="color:var(--lilac)">X2</b> и <b style="color:var(--gold)">X3</b> на 10 секунд умножают сбор.</li>
     <li>Врежешься головой в чужого червя или в край арены — ставка сгорает.</li>
     <li>Соперник врезался в тебя — он рассыпается крупными шариками. Собирай!</li>
     <li>Жми <b>«Забрать»</b> в любой момент. Через 3:00 раунд закончится сам, и выигрыш начислится.</li>
@@ -338,7 +343,6 @@ const SKINS = [
 const FOOD_COLORS = ['#FF617F','#BDFE65','#AE9BFF','#FFCE78','#6FE0EE'];
 const BOT_COLORS = ['#FF4D6D','#9C88FF','#4FD1E3','#FFB547','#F472B6','#FF8A3D','#A3E635','#22C55E'];
 const BOT_NAMES = ['Snaker','Мира','Ivan_77','Кобра','Гена','Bublik','Vortex','Фрося','Lime','Nyan','Шнурок','Zmei','Лапша','Tornado','Пиксель','Аня','Мармелад','Kraken','Спагетти','Rex'];
-const STAKES = [10,25,50,100,250,500,1000,2500,5000];
 const MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 
 const KEY='wormclub_v1';
@@ -347,6 +351,8 @@ let S = { balance:2450, nick: tgName||'Worm_player', skin:1, theme:'dark', stake
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)||'{}')); } catch(e){}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
 function addHist(o){ S.history.unshift(Object.assign({t:Date.now()},o)); S.history.length=Math.min(S.history.length,60); save(); }
+// раунд не доигран (закрыл игру посреди раунда) — замороженная часть сгорает
+if(S.round && S.round.held>0){ S.balance-=S.round.held; addHist({type:'lose',reason:'left',mult:0,stake:S.round.stake,amount:-S.round.stake}); S.round=null; save(); }
 
 /* ================= screens ================= */
 let screen='loading';
@@ -424,18 +430,17 @@ function renderMenu(){
   const c=$('colors'); c.innerHTML='';
   SKINS.forEach((k,i)=>{ const b=document.createElement('button'); b.className='cdot'+(i===S.skin?' sel':''); b.style.background=k.color; b.setAttribute('aria-label',k.name); b.onclick=()=>{S.skin=i;save();renderMenu();hap('light');}; c.appendChild(b); });
   $('nick').value=S.nick;
-  const sel=$('stake-sel'); const list=STAKES.includes(S.stake)?STAKES:[...STAKES,S.stake].sort((a,b)=>a-b);
-  sel.innerHTML=list.map(v=>`<option value="${v}"${v===S.stake?' selected':''}>${fmt(v)} ₽</option>`).join('');
-  $('stake-v').textContent=fmt(S.stake)+' ₽';
+  $('stake-in').value=S.stake||'';
 }
 function menuLoop(now){
-  if(screen==='menu') drawShowWorm($('cv-prev'), now/1000, SKINS[S.skin].color, 1.05);
+  if(screen==='menu'){ const cv=$('cv-prev'); drawShowWorm(cv, now/1000, SKINS[S.skin].color, 1.05*Math.min(1.25, cv.clientHeight/236)); }
   requestAnimationFrame(menuLoop);
 }
 $('nick').addEventListener('change',e=>{ S.nick=(e.target.value.trim()||'Worm_player').slice(0,16); save(); renderMenu(); });
 $('nick').addEventListener('keydown',e=>{ if(e.key==='Enter') e.target.blur(); });
 $('color-next').onclick=()=>{ S.skin=(S.skin+1)%SKINS.length; save(); renderMenu(); hap('light'); };
-$('stake-sel').onchange=e=>{ S.stake=+e.target.value; save(); renderMenu(); };
+$('stake-in').addEventListener('input',e=>{ const v=e.target.value.replace(/\D/g,'').replace(/^0+/,''); e.target.value=v; S.stake=+v||0; save(); });
+$('stake-in').addEventListener('keydown',e=>{ if(e.key==='Enter') e.target.blur(); });
 $('x2').onclick=()=>{ const n=S.stake*2; if(n>5000){ toast('Максимальная ставка — 5 000 ₽'); return; } if(n>S.balance){ toast('Не хватает средств на ставку '+fmt(n)+' ₽'); return; } S.stake=n; save(); renderMenu(); hap('light'); };
 $('theme-btn').onclick=()=>{ S.theme=S.theme==='dark'?'light':'dark'; save(); applyTheme(); hap('light'); };
 $('to-topup').onclick=()=>show('topup');
@@ -443,6 +448,7 @@ $('to-history').onclick=()=>show('history');
 $('to-howto').onclick=()=>$('ov-howto').classList.add('on');
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.ov').classList.remove('on'));
 $('play').onclick=()=>{
+  if(!S.stake){ toast('Впиши ставку'); notif('warning'); $('stake-in').focus(); return; }
   if(S.balance<S.stake){ toast('Не хватает средств — пополни баланс'); notif('warning'); show('topup'); return; }
   startRound();
 };
@@ -481,7 +487,7 @@ function renderHistory(){
     let title, sub, st, amt, pos;
     if(h.type==='topup'){ title='Пополнение'; sub='Демо · '+tm; st='Выполнено'; amt=h.amount; pos=true; }
     else if(h.type==='win'){ title=(h.reason==='time'?'Время вышло · ×':'Забрал · ×')+h.mult.toFixed(2); sub='Арена 01 · '+tm; st='Ставка '+fmt(h.stake); amt=h.amount; pos=amt>=0; }
-    else { title=h.reason==='wall'?'Врезался в край':'Съеден'; sub='Арена 01 · '+tm; st='Ставка '+fmt(h.stake); amt=h.amount; pos=false; }
+    else { title=h.reason==='wall'?'Врезался в край':h.reason==='left'?'Вышел из раунда':'Съеден'; sub='Арена 01 · '+tm; st='Ставка '+fmt(h.stake); amt=h.amount; pos=false; }
     const col=pos?'var(--green)':'var(--accent)';
     const icon=pos?'<path d="M12 5v14M6 13l6 6 6-6"/>':'<path d="M12 19V5M6 11l6-6 6 6"/>';
     html+=`<div class="op"><div class="ic" style="background:${pos?'rgba(34,197,94,.14)':'rgba(255,59,98,.14)'};color:${col}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></div>
@@ -494,7 +500,8 @@ function renderHistory(){
 /* ================= GAME ================= */
 const WORLD=2600, SP=6, ROUND=180, FOOD_N=900, BOTS=14;
 // Сложность ботов: подкрути эти числа, если игра окажется слишком лёгкой/сложной
-const AI={ grace:6, hunters:3, hunterRange:950, aggrRange:480, skill:[0.9,0.99], think:0.08, bigChance:0.4, boostChance:0.7, encircle:2.0 };
+// maxChase — сколько ботов могут гнаться за игроком одновременно
+const AI={ grace:6, hunters:1, hunterRange:700, aggrRange:320, maxChase:2, skill:[0.9,0.99], think:0.08, bigChance:0.4, boostChance:0.45, encircle:2.0 };
 const cv=$('cv'), ctx=cv.getContext('2d');
 let T={}; // theme colors for canvas
 function readTheme(){ const cs=getComputedStyle(document.documentElement); const g=k=>cs.getPropertyValue(k).trim();
@@ -586,16 +593,25 @@ function kill(w, killer, reason){
   else G.respawn.push(G.t+rnd(2,4));
 }
 
-function mult(){ return 1+G.player.score/100; }
+// Экономика: множитель = start + √очков / k.
+// start<1 — забрать сразу = потерять часть ставки. Рост замедляется с размером червя.
+// Больше k — медленнее рост (выгоднее тебе), меньше k — щедрее к игрокам.
+const ECON={ start:0.9, k:60 };
+function multOf(s){ return ECON.start+Math.sqrt(Math.max(0,s))/ECON.k; }
+function mult(){ return multOf(G.player.score); }
 function payout(){ return Math.floor(G.stake*mult()); }
 
+// При «Играть» списывается FEE от ставки, остальное замораживается (S.round.held):
+// проиграл — сгорает, забрал — возвращается вместе с выигрышем.
+const FEE=0.1;
 function startRound(){
-  S.balance-=S.stake; save();
+  const fee=Math.ceil(S.stake*FEE);
+  S.balance-=fee; S.round={stake:S.stake, held:S.stake-fee}; save();
   newGame();
   ['ov-result','ov-pause'].forEach(i=>$(i).classList.remove('on'));
   show('game'); resize();
   $('h-stake').textContent=fmt(G.stake)+' ₽';
-  hap('medium'); toast('Старт! Ставка '+fmt(G.stake)+' ₽');
+  hap('medium'); toast('Старт! Списано '+fmt(fee)+' ₽, ещё '+fmt(S.round.held)+' ₽ заморожено до конца раунда');
   cancelAnimationFrame(raf); lastT=performance.now(); raf=requestAnimationFrame(loop);
 }
 function endRound(reason){
@@ -603,14 +619,16 @@ function endRound(reason){
   G.over=true; resetInput();
   const p=G.player, m=mult(), place=rankOf(p);
   let win=0;
+  const held=S.round?S.round.held:0; S.round=null;
   if(reason==='cash'||reason==='time'){
-    win=payout(); S.balance+=win;
+    win=payout(); S.balance+=win-held;
     addHist({type:'win',reason,mult:m,stake:G.stake,amount:win-G.stake});
     // worm "leaves" the arena with sparkles
     p.alive=false;
     for(let i=0;i<24;i++){ const a=Math.random()*6.28, s=rnd(60,200); G.parts.push({x:p.x,y:p.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:0.8,c:i%2?'#22C55E':'#FFCE78'}); }
     notif('success');
   } else {
+    S.balance-=held;
     addHist({type:'lose',reason,mult:m,stake:G.stake,amount:-G.stake});
     notif('error');
   }
@@ -618,9 +636,10 @@ function endRound(reason){
   $('r-kicker').textContent=reason==='time'?'Время вышло':'Итог раунда';
   $('r-title').textContent=reason==='cash'?'Забрал!':reason==='time'?'Раунд окончен':reason==='wall'?'Врезался в край':'Тебя съели';
   $('r-mult').textContent='×'+m.toFixed(2);
-  $('r-mult').style.color=win?'var(--green)':'var(--accent)';
-  $('r-amt').innerHTML=(win? '+'+fmt(win-G.stake) : '−'+fmt(G.stake))+'<i class="coin"></i>';
-  $('r-amt').style.color=win?'var(--green)':'var(--text)';
+  const profit=(win||0)-G.stake;
+  $('r-mult').style.color=profit>=0?'var(--green)':'var(--accent)';
+  $('r-amt').innerHTML=(profit>=0? '+'+fmt(profit) : '−'+fmt(-profit))+'<i class="coin"></i>';
+  $('r-amt').style.color=profit>=0?'var(--green)':'var(--text)';
   $('r-len').textContent=fmt(p.len());
   $('r-kills').textContent=G.kills;
   $('r-place').textContent='#'+place;
@@ -666,7 +685,9 @@ function botThink(b){
   if(p&&p.alive&&p.inv<=0&&!G.over&&G.t>AI.grace){
     const d=Math.hypot(p.x-b.x,p.y-b.y);
     const range=b.hunter?AI.hunterRange:(b.aggr>0.3?AI.aggrRange:0);
-    if(d<range){
+    const chasing=G.worms.filter(w=>w!==b&&w.alive&&w.chasing).length;
+    if(d<range && (b.chasing || chasing<AI.maxChase)){
+      b.chasing=true;
       const toP=Math.atan2(p.y-b.y,p.x-b.x);
       // большой бот обвивает игрока кольцом
       if(b.len()>p.len()*AI.encircle && d<240){ b.tAng=toP+b.orbit*1.3; b.boost=b.score>20&&Math.random()<0.5; return; }
@@ -678,7 +699,7 @@ function botThink(b){
       return;
     }
   }
-  b.boost=false;
+  b.chasing=false; b.boost=false;
   let best=null, bd=1e12;
   for(const f of G.foods){ const dx=f.x-b.x, dy=f.y-b.y, d=dx*dx+dy*dy; if(d<100000){ const s=d/f.v; if(s<bd){bd=s;best=f;} } }
   if(best) b.tAng=Math.atan2(best.y-b.y,best.x-b.x);
@@ -786,7 +807,7 @@ function update(dt){
       if(d2>ar2) continue;
       if(d2<er2){
         w.score+= w.isPlayer ? f.v*fxk : f.v;
-        if(w.isPlayer && f.v>=3) G.floats.push({x:f.x,y:f.y,text:'+'+(f.v*fxk/100).toFixed(2)+'x',c:f.c,t:0});
+        if(w.isPlayer && f.v>=3) G.floats.push({x:f.x,y:f.y,text:'+'+(multOf(w.score)-multOf(w.score-f.v*fxk)).toFixed(3)+'x',c:f.c,t:0});
         F[i]=F[F.length-1]; F.pop();
       } else { const d=Math.sqrt(d2), s=Math.min(1,(260*dt)/d); f.x+=dx*s; f.y+=dy*s; }
     }
