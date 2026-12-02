@@ -26,13 +26,14 @@ svg{display:block}
 #app{position:fixed;inset:0;max-width:520px;margin:0 auto;overflow:hidden;background:var(--bg)}
 .screen{position:absolute;inset:0;display:none;flex-direction:column;padding:calc(var(--st) + 18px) 24px calc(var(--sb) + 16px);overflow-y:auto;overflow-x:hidden}
 .screen.on{display:flex}
+.screen>*{flex-shrink:0}
 .logo{font:900 26px/1 var(--display);letter-spacing:-.5px}
 .logo b{color:var(--accent);font-weight:900}
 .pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:600;color:var(--text)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--lime)}
 .lbl{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .muted{color:var(--muted)}
-.coin{display:inline-block;width:.78em;height:.78em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE7A8,#FFC34D 55%,#E09A1B);box-shadow:inset 0 0 0 1.5px rgba(150,90,0,.35);vertical-align:-.06em;margin-left:.18em}
+.coin{font-style:normal;margin-left:.22em}.coin::before{content:"₽"}
 .card{background:var(--card);border-radius:20px}
 .row{display:flex;align-items:center}
 .between{justify-content:space-between}
@@ -61,8 +62,8 @@ svg{display:block}
 .colors{display:flex;gap:9px;align-items:center}
 .cdot{width:22px;height:22px;border-radius:50%;position:relative}
 .cdot.sel::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--text)}
-.stake-row{display:grid;grid-template-columns:88px 1fr 60px;gap:10px;height:60px;margin-top:10px}
-.stake{position:relative;background:var(--card);border-radius:16px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:16px;font-weight:700}
+.stake-row{display:grid;grid-template-columns:auto 1fr 60px;gap:10px;height:60px;margin-top:10px}
+.stake{position:relative;background:var(--card);border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:88px;padding:0 12px;font-size:16px;font-weight:700;white-space:nowrap}
 .stake select{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;color-scheme:dark;background:#1C1B23;color:#fff}
 [data-theme=light] .stake select{color-scheme:light;background:#fff;color:#16151C}
 .stake select option{background:#1C1B23;color:#fff}
@@ -165,7 +166,7 @@ svg{display:block}
     <div>
       <div class="bar"><i id="load-bar"></i></div>
       <div class="row between" style="margin-top:14px;font-size:12px"><span class="muted">Готовим арену</span><b id="load-pct">0%</b></div>
-      <p class="muted" style="text-align:center;font-size:11px;margin-top:40px">Игровые монеты · без вывода</p>
+      <p class="muted" style="text-align:center;font-size:11px;margin-top:40px">Демо-версия · деньги ненастоящие</p>
     </div>
   </section>
 
@@ -208,23 +209,23 @@ svg{display:block}
   <section class="screen" id="s-topup">
     <div class="top"><button class="back" data-back><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><h2>Пополнение</h2></div>
     <div class="h2">Больше игры.</div>
-    <p class="muted" style="font-size:14px;margin-top:6px">Получай игровые монеты бесплатно</p>
+    <p class="muted" style="font-size:14px;margin-top:6px">Демо-пополнение: оплата не подключена</p>
     <div class="card" style="padding:15px 16px;margin-top:20px"><div class="muted" style="font-size:13px">Сейчас на балансе</div><div style="font:800 24px/1.2 var(--display);margin-top:5px"><span class="bal-v">0</span><i class="coin"></i></div></div>
-    <div style="font-weight:700;margin-top:28px">Сколько монет</div>
+    <div style="font-weight:700;margin-top:28px">Сумма пополнения</div>
     <div class="card amount"><input id="top-amt" inputmode="numeric" value="1 000"><i class="coin" style="font-size:26px"></i></div>
-    <div class="chips"><button class="chip" data-amt="500">500</button><button class="chip on" data-amt="1000">1 000</button><button class="chip" data-amt="2500">2 500</button></div>
-    <p class="muted" style="font-size:11px;margin-top:10px">От 100 до 50 000 монет за раз</p>
+    <div class="chips"><button class="chip" data-amt="500">500 ₽</button><button class="chip on" data-amt="1000">1 000 ₽</button><button class="chip" data-amt="2500">2 500 ₽</button></div>
+    <p class="muted" style="font-size:11px;margin-top:10px">От 100 до 50 000 ₽</p>
     <div style="font-weight:700;margin-top:28px">Способ</div>
-    <div class="card method"><div class="mic">🎁</div><div><div style="font-weight:700">Демо-монеты</div><div class="muted" style="font-size:12px;margin-top:4px">Моментально · бесплатно</div></div><div class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div></div>
+    <div class="card method"><div class="mic">🎁</div><div><div style="font-weight:700">Демо-пополнение</div><div class="muted" style="font-size:12px;margin-top:4px">Моментально · бесплатно</div></div><div class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div></div>
     <div style="flex:1;min-height:24px"></div>
-    <button class="wide" id="top-go">Получить 1 000 монет</button>
-    <p class="muted" style="text-align:center;font-size:11px;margin-top:14px">Монеты игровые: их нельзя купить за деньги или вывести</p>
+    <button class="wide" id="top-go">Пополнить на 1 000 ₽</button>
+    <p class="muted" style="text-align:center;font-size:11px;margin-top:14px">Демо-версия: баланс ненастоящий, оплата и вывод не подключены</p>
   </section>
 
   <!-- 04 · История -->
   <section class="screen" id="s-history">
     <div class="top"><button class="back" data-back><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><h2>История операций</h2></div>
-    <div class="card" style="padding:17px 18px;margin-top:24px"><div class="lbl">Доступно</div><div style="font:800 32px/1.2 var(--display);margin-top:8px"><span class="bal-v">0</span><i class="coin"></i></div><div class="muted" style="font-size:12px;margin-top:6px">Все суммы в игровых монетах</div></div>
+    <div class="card" style="padding:17px 18px;margin-top:24px"><div class="lbl">Доступно</div><div style="font:800 32px/1.2 var(--display);margin-top:8px"><span class="bal-v">0</span><i class="coin"></i></div><div class="muted" style="font-size:12px;margin-top:6px">Все суммы в рублях · демо</div></div>
     <div class="filters" id="filters"><button class="on" data-f="all">Все</button><button data-f="topup">Пополнения</button><button data-f="game">Игры</button></div>
     <div id="ops"></div>
     <p class="muted" style="text-align:center;font-size:12px;margin:22px 0 4px">Показаны последние операции</p>
@@ -281,7 +282,7 @@ svg{display:block}
     <li>Соперник врезался в тебя — он рассыпается крупными шариками. Собирай!</li>
     <li>Жми <b>«Забрать»</b> в любой момент. Через 3:00 раунд закончится сам, и выигрыш начислится.</li>
   </ol>
-  <div class="note">Монеты игровые: их нельзя купить за деньги или вывести.</div>
+  <div class="note">Это демо: рубли на балансе ненастоящие, пополнение бесплатное, вывода нет.</div>
   <button class="btn1" style="width:100%" data-close>ПОНЯТНО</button>
 </div></div>
 
@@ -317,6 +318,7 @@ const clamp = (v,a,b) => v<a?a:v>b?b:v;
 const rnd = (a,b) => a + Math.random()*(b-a);
 const pick = a => a[(Math.random()*a.length)|0];
 const fmt = n => Math.round(n).toLocaleString('ru-RU');
+const fmtR = n => (+n).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
 const angDiff = (a,b) => { let d=(a-b)%(Math.PI*2); if(d>Math.PI) d-=Math.PI*2; if(d<-Math.PI) d+=Math.PI*2; return d; };
 const plural = (n,f) => { const m10=n%10,m100=n%100; return f[(m10===1&&m100!==11)?0:(m10>=2&&m10<=4&&(m100<10||m100>=20))?1:2]; };
 function hexRgb(h){ h=h.replace('#',''); return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]; }
@@ -414,7 +416,7 @@ let fontsReady=false;
 setTimeout(()=>fontsReady=true, 2500);
 
 /* ================= menu ================= */
-function renderBal(){ document.querySelectorAll('.bal-v').forEach(e=>e.textContent=fmt(S.balance)); $('bal').textContent=fmt(S.balance); }
+function renderBal(){ document.querySelectorAll('.bal-v').forEach(e=>e.textContent=fmtR(S.balance)); $('bal').textContent=fmtR(S.balance); }
 function renderMenu(){
   renderBal();
   const sk=SKINS[S.skin];
@@ -423,8 +425,8 @@ function renderMenu(){
   SKINS.forEach((k,i)=>{ const b=document.createElement('button'); b.className='cdot'+(i===S.skin?' sel':''); b.style.background=k.color; b.setAttribute('aria-label',k.name); b.onclick=()=>{S.skin=i;save();renderMenu();hap('light');}; c.appendChild(b); });
   $('nick').value=S.nick;
   const sel=$('stake-sel'); const list=STAKES.includes(S.stake)?STAKES:[...STAKES,S.stake].sort((a,b)=>a-b);
-  sel.innerHTML=list.map(v=>`<option value="${v}"${v===S.stake?' selected':''}>${fmt(v)}</option>`).join('');
-  $('stake-v').textContent=fmt(S.stake);
+  sel.innerHTML=list.map(v=>`<option value="${v}"${v===S.stake?' selected':''}>${fmt(v)} ₽</option>`).join('');
+  $('stake-v').textContent=fmt(S.stake)+' ₽';
 }
 function menuLoop(now){
   if(screen==='menu') drawShowWorm($('cv-prev'), now/1000, SKINS[S.skin].color, 1.05);
@@ -434,28 +436,28 @@ $('nick').addEventListener('change',e=>{ S.nick=(e.target.value.trim()||'Worm_pl
 $('nick').addEventListener('keydown',e=>{ if(e.key==='Enter') e.target.blur(); });
 $('color-next').onclick=()=>{ S.skin=(S.skin+1)%SKINS.length; save(); renderMenu(); hap('light'); };
 $('stake-sel').onchange=e=>{ S.stake=+e.target.value; save(); renderMenu(); };
-$('x2').onclick=()=>{ const n=S.stake*2; if(n>5000){ toast('Максимальная ставка — 5 000'); return; } if(n>S.balance){ toast('Не хватает монет на ставку '+fmt(n)); return; } S.stake=n; save(); renderMenu(); hap('light'); };
+$('x2').onclick=()=>{ const n=S.stake*2; if(n>5000){ toast('Максимальная ставка — 5 000 ₽'); return; } if(n>S.balance){ toast('Не хватает средств на ставку '+fmt(n)+' ₽'); return; } S.stake=n; save(); renderMenu(); hap('light'); };
 $('theme-btn').onclick=()=>{ S.theme=S.theme==='dark'?'light':'dark'; save(); applyTheme(); hap('light'); };
 $('to-topup').onclick=()=>show('topup');
 $('to-history').onclick=()=>show('history');
 $('to-howto').onclick=()=>$('ov-howto').classList.add('on');
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.ov').classList.remove('on'));
 $('play').onclick=()=>{
-  if(S.balance<S.stake){ toast('Не хватает монет — пополни баланс'); notif('warning'); show('topup'); return; }
+  if(S.balance<S.stake){ toast('Не хватает средств — пополни баланс'); notif('warning'); show('topup'); return; }
   startRound();
 };
 function applyTheme(){ document.documentElement.dataset.theme=S.theme; readTheme(); applyTgColors(); }
 
 /* ================= top-up (demo) ================= */
 let topAmt=1000;
-function setTop(v){ topAmt=clamp(Math.round(v)||0,0,50000); $('top-amt').value=fmt(topAmt); $('top-go').textContent='Получить '+fmt(topAmt)+' монет';
+function setTop(v){ topAmt=clamp(Math.round(v)||0,0,50000); $('top-amt').value=fmt(topAmt); $('top-go').textContent='Пополнить на '+fmt(topAmt)+' ₽';
   document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on', +c.dataset.amt===topAmt)); }
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>setTop(+c.dataset.amt));
-$('top-amt').addEventListener('input',e=>{ const v=+e.target.value.replace(/\D/g,''); topAmt=Math.min(v,50000); $('top-go').textContent='Получить '+fmt(topAmt)+' монет'; document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on', +c.dataset.amt===topAmt)); });
+$('top-amt').addEventListener('input',e=>{ const v=+e.target.value.replace(/\D/g,''); topAmt=Math.min(v,50000); $('top-go').textContent='Пополнить на '+fmt(topAmt)+' ₽'; document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on', +c.dataset.amt===topAmt)); });
 $('top-amt').addEventListener('blur',()=>setTop(topAmt));
 $('top-go').onclick=()=>{
-  if(topAmt<100){ toast('Минимум 100 монет'); return; }
-  S.balance+=topAmt; addHist({type:'topup',amount:topAmt}); save(); renderBal(); notif('success'); toast('+'+fmt(topAmt)+' монет на балансе');
+  if(topAmt<100){ toast('Минимум 100 ₽'); return; }
+  S.balance+=topAmt; addHist({type:'topup',amount:topAmt}); save(); renderBal(); notif('success'); toast('+'+fmt(topAmt)+' ₽ на балансе');
   setTimeout(()=>show('menu'),500);
 };
 
@@ -477,7 +479,7 @@ function renderHistory(){
     const dl=dayLabel(h.t); if(dl!==last){ html+=`<div class="date">${dl}</div>`; last=dl; }
     const tm=new Date(h.t).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
     let title, sub, st, amt, pos;
-    if(h.type==='topup'){ title='Пополнение'; sub='Демо-монеты · '+tm; st='Выполнено'; amt=h.amount; pos=true; }
+    if(h.type==='topup'){ title='Пополнение'; sub='Демо · '+tm; st='Выполнено'; amt=h.amount; pos=true; }
     else if(h.type==='win'){ title=(h.reason==='time'?'Время вышло · ×':'Забрал · ×')+h.mult.toFixed(2); sub='Арена 01 · '+tm; st='Ставка '+fmt(h.stake); amt=h.amount; pos=amt>=0; }
     else { title=h.reason==='wall'?'Врезался в край':'Съеден'; sub='Арена 01 · '+tm; st='Ставка '+fmt(h.stake); amt=h.amount; pos=false; }
     const col=pos?'var(--green)':'var(--accent)';
@@ -592,8 +594,8 @@ function startRound(){
   newGame();
   ['ov-result','ov-pause'].forEach(i=>$(i).classList.remove('on'));
   show('game'); resize();
-  $('h-stake').textContent=fmt(G.stake);
-  hap('medium'); toast('Старт! Ставка '+fmt(G.stake));
+  $('h-stake').textContent=fmt(G.stake)+' ₽';
+  hap('medium'); toast('Старт! Ставка '+fmt(G.stake)+' ₽');
   cancelAnimationFrame(raf); lastT=performance.now(); raf=requestAnimationFrame(loop);
 }
 function endRound(reason){
@@ -626,10 +628,10 @@ function endRound(reason){
 }
 function rankOf(w){ return 1+G.worms.filter(o=>o!==w && o.alive && o.score>w.score).length; }
 function exitToMenu(){ cancelAnimationFrame(raf); raf=0; $('ov-result').classList.remove('on'); $('ov-pause').classList.remove('on'); show('menu'); }
-$('r-again').onclick=()=>{ $('ov-result').classList.remove('on'); if(S.balance<S.stake){ toast('Не хватает монет — пополни баланс'); show('topup'); return; } startRound(); };
+$('r-again').onclick=()=>{ $('ov-result').classList.remove('on'); if(S.balance<S.stake){ toast('Не хватает средств — пополни баланс'); show('topup'); return; } startRound(); };
 $('r-menu').onclick=exitToMenu;
 $('cash').onclick=()=>{ if(G && !G.over && G.player.alive){ endRound('cash'); } };
-function pauseGame(){ if(!G||G.over||G.paused) return; G.paused=true; resetInput(); $('p-cash-v').textContent=fmt(payout()); $('ov-pause').classList.add('on'); }
+function pauseGame(){ if(!G||G.over||G.paused) return; G.paused=true; resetInput(); $('p-cash-v').textContent=fmt(payout())+' ₽'; $('ov-pause').classList.add('on'); }
 $('pause-btn').onclick=pauseGame;
 $('p-resume').onclick=()=>{ G.paused=false; $('ov-pause').classList.remove('on'); lastT=performance.now(); };
 $('p-cash').onclick=()=>{ $('ov-pause').classList.remove('on'); G.paused=false; endRound('cash'); };
@@ -829,7 +831,7 @@ function updateHUD(fxk){
   set('h-count', alive+' '+plural(alive,['червяк','червяка','червей']));
   if(!G.over){
     const pay=payout();
-    set('h-res', fmt(pay)); set('h-mult','×'+mult().toFixed(2)); set('cash-v', fmt(pay));
+    set('h-res', fmt(pay)); set('h-mult','×'+mult().toFixed(2)); set('cash-v', fmt(pay)+' ₽');
     set('h-place','#'+rankOf(p));
   }
   const fx=$('h-fx');
