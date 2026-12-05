@@ -286,24 +286,24 @@ svg{display:block;flex:none}
     </div>
   </section>
 
-  <!-- 03 · Пополнение (звёзды Telegram) -->
+  <!-- 03 · Пополнение (демо) -->
   <section class="screen" id="s-topup">
     <div class="top"><button class="back" data-back aria-label="Назад"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.8 5.5L7.3 11L12.8 16.5"/></svg></button><h2>Пополнение</h2></div>
     <div class="h2">Больше игры.</div>
-    <p class="sub">Оплата звёздами Telegram · 1 ₽ = 1 ⭐</p>
+    <p class="sub">Демо-пополнение: оплата не подключена</p>
     <div class="nowbal">
       <div class="ibox"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="stroke:var(--amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 5H15V8.3H3.3A2.5 2.5 0 0 1 3.3 3.3H14.2M2.5 6.7V16.7H17.5V7.5H2.5M13.3 11.7H17.5"/></svg></div>
       <div><div class="muted" style="font-size:11px">Сейчас на балансе</div><div style="font:700 20px/1.2 var(--font);margin-top:4px"><span class="bal-v">0</span><i class="coin"></i></div></div>
     </div>
     <div class="sect">Сумма пополнения</div>
-    <label class="amount"><input id="top-amt" inputmode="numeric" value="1 000" readonly aria-label="Сумма пополнения"><i class="coin"></i></label>
-    <div class="chips"><button class="chip" data-amt="100">100 ₽</button><button class="chip" data-amt="250">250 ₽</button><button class="chip" data-amt="500">500 ₽</button><button class="chip on" data-amt="1000">1 000 ₽</button><button class="chip" data-amt="2500">2 500 ₽</button><button class="chip" data-amt="5000">5 000 ₽</button></div>
-    <p class="muted" style="font-size:11px;margin-top:14px;text-align:center">Сколько рублей, столько и звёзд спишется</p>
+    <label class="amount"><input id="top-amt" inputmode="numeric" value="1 000" aria-label="Сумма пополнения"><i class="coin"></i></label>
+    <div class="chips"><button class="chip" data-amt="500">500 ₽</button><button class="chip on" data-amt="1000">1 000 ₽</button><button class="chip" data-amt="2500">2 500 ₽</button></div>
+    <p class="muted" style="font-size:11px;margin-top:14px;text-align:center">От 100 до 50 000 ₽</p>
     <div class="sect" style="margin-top:29px">Способ оплаты</div>
-    <div class="method"><div class="mic">★</div><div><div style="font-weight:700;font-size:15px">Звёзды Telegram</div><div class="muted" style="font-size:11px;margin-top:6px">Моментально · 1 ₽ = 1 ⭐</div></div><div class="check"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#2B3522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.9 7L5.3 9.3L11.1 3.5"/></svg></div></div>
+    <div class="method"><div class="mic">ДЕМО</div><div><div style="font-weight:700;font-size:15px">Демо-пополнение</div><div class="muted" style="font-size:11px;margin-top:6px">Моментально · бесплатно</div></div><div class="check"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#2B3522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.9 7L5.3 9.3L11.1 3.5"/></svg></div></div>
     <div style="flex:1;min-height:24px"></div>
     <button class="wide" id="top-go">Пополнить на 1 000 ₽<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#29351D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 10H16.7M11.7 15L16.7 10L11.7 5"/></svg></button>
-    <p class="safe"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 1.9L12.5 3.8V7.5C12.5 10.6 7.5 13.1 7.5 13.1C7.5 13.1 2.5 10.6 2.5 7.5V3.8L7.5 1.9Z"/></svg>Рубли на балансе игровые, вывода нет</p>
+    <p class="safe"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 1.9L12.5 3.8V7.5C12.5 10.6 7.5 13.1 7.5 13.1C7.5 13.1 2.5 10.6 2.5 7.5V3.8L7.5 1.9Z"/></svg>Демо-версия: оплата и вывод не подключены</p>
   </section>
 
   <!-- 04 · История -->
@@ -372,7 +372,7 @@ svg{display:block;flex:none}
     <li>Соперник врезался в тебя — он рассыпается крупными шариками. Собирай!</li>
     <li>Жми <b>«Забрать»</b> в любой момент. Через 3:00 раунд закончится сам, и выигрыш начислится.</li>
   </ol>
-  <div class="note">Рубли на балансе игровые: пополняются звёздами Telegram (1 ₽ = 1 ⭐), вывода нет.</div>
+  <div class="note">Это демо: рубли на балансе ненастоящие, пополнение бесплатное, вывода нет.</div>
   <button class="btn1" style="width:100%" data-close>ПОНЯТНО</button>
 </div></div>
 
@@ -585,11 +585,8 @@ $('play').onclick=()=>{
 };
 function applyTheme(){ document.documentElement.dataset.theme=S.theme; readTheme(); applyTgColors(); }
 
-/* ================= top-up (Telegram Stars) ================= */
+/* ================= top-up (demo) ================= */
 let topAmt=1000;
-// ссылки на оплату бот кладёт в адрес игры: ?pay=100.slug,250.slug,...
-const PAY={};
-(new URLSearchParams(location.search).get('pay')||'').split(',').forEach(p=>{ const i=p.indexOf('.'); if(i>0) PAY[p.slice(0,i)]='https://t.me/$'+p.slice(i+1); });
 function sizeTop(){ const i=$('top-amt'); i.style.width=Math.max(1,i.value.length)*0.62+'em'; }
 function topLabel(){ $('top-go').firstChild.nodeValue='Пополнить на '+fmt(topAmt)+' ₽'; }
 function setTop(v){ topAmt=clamp(Math.round(v)||0,0,50000); $('top-amt').value=fmt(topAmt); topLabel(); sizeTop();
@@ -598,14 +595,9 @@ document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>setTop(+c.dataset.am
 $('top-amt').addEventListener('input',e=>{ const v=+e.target.value.replace(/\D/g,''); topAmt=Math.min(v,50000); topLabel(); sizeTop(); document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on', +c.dataset.amt===topAmt)); });
 $('top-amt').addEventListener('blur',()=>setTop(topAmt));
 $('top-go').onclick=()=>{
-  const amt=topAmt, link=PAY[amt];
-  if(!inTG||!ver('6.1')||!link){ toast('Открой игру заново через бота: /start'); return; }
-  tg.openInvoice(link, st=>{
-    if(st==='paid'){
-      S.balance+=amt; addHist({type:'topup',amount:amt,stars:1}); save(); renderBal(); notif('success'); toast('+'+fmt(amt)+' ₽ на балансе');
-      setTimeout(()=>show('menu'),500);
-    } else if(st==='failed'){ notif('error'); toast('Оплата не прошла'); }
-  });
+  if(topAmt<100){ toast('Минимум 100 ₽'); return; }
+  S.balance+=topAmt; addHist({type:'topup',amount:topAmt}); save(); renderBal(); notif('success'); toast('+'+fmt(topAmt)+' ₽ на балансе');
+  setTimeout(()=>show('menu'),500);
 };
 
 /* ================= history ================= */
@@ -627,7 +619,7 @@ function renderHistory(){
     const tm=new Date(h.t).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
     let title, sub, st, amt, pos;
     let stc='var(--muted)';
-    if(h.type==='topup'){ title='Пополнение'; sub=(h.stars?'Звёзды · ':'Демо · ')+tm; st='Выполнено'; stc='var(--ok)'; amt=h.amount; pos=true; }
+    if(h.type==='topup'){ title='Пополнение'; sub='Демо · '+tm; st='Выполнено'; stc='var(--ok)'; amt=h.amount; pos=true; }
     else if(h.type==='win'){ title=(h.reason==='time'?'Время вышло · ×':'Забрал · ×')+h.mult.toFixed(2); sub='Арена 01 · '+tm; st='Ставка '+fmt(h.stake)+' ₽'; amt=h.amount; pos=amt>=0; }
     else { title=h.reason==='wall'?'Врезался в край':h.reason==='left'?'Вышел из раунда':'Съеден'; sub='Арена 01 · '+tm; st='Ставка '+fmt(h.stake)+' ₽'; amt=h.amount; pos=false; }
     const icon=pos?'<path d="M10 3.3V16.7M15 11.7L10 16.7L5 11.7"/>':'<path d="M10 16.7V3.3M15 8.3L10 3.3L5 8.3"/>';
